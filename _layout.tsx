@@ -1,19 +1,37 @@
-import { Stack } from "expo-router";
+import { Tabs } from "expo-router";
 
-export default function RootLayout() {
+export default function TabLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-
-      <Stack.Screen
-        name="activites/[id]"
+    <Tabs
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: "#123B70",
+        },
+        headerTintColor: "#FFFFFF",
+        tabBarActiveTintColor: "#123B70",
+        tabBarInactiveTintColor: "#888888",
+      }}
+    >
+      <Tabs.Screen
+        name="index"
         options={{
-          title: "Détail de l'activité",
-          headerBackTitle: "Retour",
+          title: "Accueil",
         }}
       />
-    </Stack>
+
+      <Tabs.Screen
+        name="activites"
+        options={{
+          title: "Activités",
+        }}
+      />
+
+      <Tabs.Screen
+        name="infos"
+        options={{
+          title: "Infos",
+        }}
+      />
+    </Tabs>
   );
 }
